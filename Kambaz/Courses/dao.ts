@@ -8,8 +8,11 @@ export default function CoursesDao() {
   function findCourseById(courseId) {
     return model.findById(courseId);
   }
-  function createCourse(course) {
-    const newCourse = { ...course, _id: uuidv4() };
+  function findCoursesForOwner(ownerId) {
+    return model.find({ owner: ownerId });
+  }
+  function createCourse(course, ownerId) {
+    const newCourse = { ...course, _id: uuidv4(), owner: ownerId };
     return model.create(newCourse);
   }
   function deleteCourse(courseId) {
@@ -21,6 +24,7 @@ export default function CoursesDao() {
   return {
     findAllCourses,
     findCourseById,
+    findCoursesForOwner,
     createCourse,
     deleteCourse,
     updateCourse,
